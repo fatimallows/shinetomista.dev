@@ -23,9 +23,18 @@ import { shine } from "../data/shine";
             </div>
             <p class="desc">{block.description}</p>
             <div class="photos">
-              {block.photos.map((src) => (
-                <img src={src} alt="" loading="lazy" />
-              ))}
+              {block.photos.map((photo) => {
+                const src = typeof photo === "string" ? photo : photo.src;
+                const fit = typeof photo === "string" ? "cover" : photo.fit;
+                return (
+                  <img
+                    src={src}
+                    alt=""
+                    loading="lazy"
+                    style={{ objectFit: fit }}
+                  />
+                );
+              })}
             </div>
           </article>
         ))

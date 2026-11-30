@@ -5,7 +5,7 @@ export const shine = {
     title: "shine tomista",
     description:
       "3rd year CS @ UP Diliman, building at the edge of e-commerce and fintech.",
-    email: "tinatomista@gmail.com",
+    email: "fatimatomista07@gmail.com",
   },
 
   nav: {
@@ -15,7 +15,15 @@ export const shine = {
       { label: "experience", href: "/experience" },
       { label: "about", href: "/about" },
     ],
-    contact: { label: "contact()", href: "mailto:tinatomista@gmail.com" },
+    contact: { label: "contact()", href: "/contact" },
+  },
+
+  contact: {
+    github: { label: "github.com/fatimallows", href: "https://github.com/fatimallows" },
+    phone: "+63 995 880 2704",
+    schoolEmail: "fdtomista@up.edu.ph",
+    personalEmail: "fatimatomista07@gmail.com",
+    resume: "/resume.pdf",
   },
 
   hero: {
@@ -24,7 +32,7 @@ export const shine = {
       "3rd year CS @ UP Diliman, building at the edge of e-commerce and fintech.",
     ctas: [
       { label: "See projects →", href: "/projects", variant: "solid" },
-      { label: "Say hi", href: "mailto:tinatomista@gmail.com", variant: "outline" },
+      { label: "Say hi", href: "/contact", variant: "outline" },
     ],
     photo: "/images/hero.png",
     object: {
@@ -41,23 +49,31 @@ export const shine = {
       name: "UP Diliman OFA - AFA Platform",
       description:
         "A website for academic field activities applications, made for the University of the Philippines Office of Field Activities.",
+      url: "https://afa-platform-jade.vercel.app/",
+      status: "ongoing",
     },
     {
       index: 1,
       name: "upcursor.com",
       description:
         "The revamped organization website of UP Association of Computer Science Majors (UP CURSOR)",
+      url: "https://kerser-website-2026.vercel.app/",
+      status: "ongoing",
     },
     {
       index: 2,
       name: "UP CURSOR Eng’g O-week 2026 Booth Programming Challenge",
       description: "An online judge for programming challenges for freshmen",
+      url: null,
+      status: null,
     },
     {
       index: 3,
       name: "Kayu",
       description:
         "An escrow e-commerce marketplace app for the Philippines secondhand market",
+      url: null,
+      status: null,
     },
   ],
 
@@ -70,7 +86,7 @@ export const shine = {
       description:
         "Executive Committee member in charge of leading the Academic Affairs Committee, which implements the academic initiatives of the organization. Officer-in-charge for teams improving the academic welfare of the members (e.g. Review Sessions, Skills#, Website Development)",
       photos: [
-        "/images/experience-0-1.png",
+        "/images/experience-0-1.jpg",
         "/images/experience-0-2.png",
         "/images/experience-0-3.png",
       ],
@@ -85,7 +101,7 @@ export const shine = {
         "Scaled multiple small hobby businesses to ~₱50,000 in monthly revenue while a full-time student. Procured from international suppliers. Managed multiple business operations.",
       photos: [
         "/images/experience-1-1.png",
-        "/images/experience-1-2.png",
+        { src: "/images/experience-1-2.png", fit: "contain" },
         "/images/experience-1-3.png",
       ],
     },
@@ -114,6 +130,30 @@ export const shine = {
       "Mathematics",
       "Software Development",
       "中文",
+    ],
+    skills: [
+      "Python",
+      "C/C++",
+      "TypeScript/JavaScript",
+      "SQL",
+      "HTML/CSS",
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "Git",
+      "Linux",
+      "MySQL",
+      "MySQL Workbench",
+      "Supabase",
+      "MongoDB",
+      "PySpark",
+      "Figma",
+      "Arduino",
+      "OOP",
+      "DSA",
+      "DB Systems",
+      "Operating Systems",
+      "UI/UX Design",
     ],
     currently: [
       "Building the AFA Platform for UPD OFA",

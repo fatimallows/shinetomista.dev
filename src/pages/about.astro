@@ -29,6 +29,12 @@ const { about } = shine;
           </div>
         </div>
         <div class="field">
+          <p class="key">skills:</p>
+          <div class="chips">
+            {about.skills.map((skill) => <span class="chip">{skill}</span>)}
+          </div>
+        </div>
+        <div class="field">
           <p class="key">currently:</p>
           <div class="currently">
             {about.currently.map((line) => <p>{line}</p>)}

@@ -17,10 +17,22 @@ import { shine } from "../data/shine";
           <article class="card">
             <p class="card-index">
               shine.projects[{p.index}]
+              {p.status && <span class="status">· {p.status}</span>}
             </p>
             <h2 class="card-name">{p.name}</h2>
             <p class="card-desc">{p.description}</p>
-            <p class="card-open">open →</p>
+            {p.url ? (
+              <a
+                class="card-open"
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                open →
+              </a>
+            ) : (
+              <p class="card-open card-open-disabled">open →</p>
+            )}
           </article>
         ))
       }
@@ -97,6 +109,16 @@ import { shine } from "../data/shine";
     font-size: 14px;
     color: var(--accent);
     margin-top: auto;
+  }
+
+  .card-open-disabled {
+    color: var(--muted);
+    opacity: 0.6;
+  }
+
+  .status {
+    color: var(--accent);
+    margin-left: 4px;
   }
 
   .bracket-close {

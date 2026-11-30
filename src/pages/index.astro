@@ -27,7 +27,10 @@ const { hero } = shine;
       <div class="hero-visual">
         <span class="brace brace-open" aria-hidden="true">{"{"}</span>
         <div class="hero-photo">
-          <img src={hero.photo} alt="Shine Tomista" />
+          <picture>
+            <source media="(max-width: 799px)" srcset="/images/hero-mobile.png" />
+            <img src={hero.photo} alt="Shine Tomista" />
+          </picture>
         </div>
         <div class="object-code" aria-hidden="true">
           <p class="line">
@@ -97,11 +100,19 @@ const { hero } = shine;
     padding-bottom: 64px;
   }
 
+  /* Mobile-first: visual block above the copy, matching the 390px frame. */
   .hero-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 56px;
-    align-items: start;
+    gap: 40px;
+  }
+
+  .hero-visual {
+    order: 1;
+  }
+
+  .hero-copy {
+    order: 2;
   }
 
   @media (min-width: 800px) {
@@ -110,28 +121,39 @@ const { hero } = shine;
       gap: 48px;
       align-items: center;
     }
+
+    .hero-visual,
+    .hero-copy {
+      order: initial;
+    }
   }
 
+  /*
+   * Wordmark/tagline scale continuously with viewport width via a linear
+   * calc() pinned to two reference points — the 390px mobile frame and the
+   * ~1280px desktop frame — instead of a vw guess, so sizing stays smooth
+   * through tablet widths instead of jumping at the 800px layout switch.
+   */
   .wordmark {
     font-weight: 600;
     letter-spacing: -0.05em;
     line-height: 1;
-    font-size: clamp(64px, 9vw, 190px);
+    font-size: clamp(80px, calc(54.81px + 10.562vw), 220px);
   }
 
   .tagline {
     font-weight: 500;
     color: var(--body);
-    font-size: clamp(17px, 1.3vw, 23px);
+    font-size: clamp(15px, calc(15.07px + 0.496vw), 24px);
     line-height: 1.45;
     max-width: 440px;
-    margin-top: 28px;
+    margin-top: 24px;
   }
 
   .ctas {
     display: flex;
     gap: 12px;
-    margin-top: 40px;
+    margin-top: 32px;
     flex-wrap: wrap;
   }
 
@@ -154,48 +176,55 @@ const { hero } = shine;
   }
 
   /*
-   * Proportional 1:1 recreation of the Figma hero visual (830 x 605 design
-   * space, measured from the brace-open's left edge to the brace-close's
-   * right edge). Every child is positioned as a percentage of this box and
-   * sized with container-query units, so the whole composition — braces,
-   * photo, object text — scales together instead of reflowing.
+   * Proportional 1:1 recreation of the Figma hero visual. Two distinct
+   * compositions — a 373x300 mobile frame (<800px) and an 830x605 desktop
+   * frame (>=800px) — not one scaled down from the other. Within each,
+   * every child is a percentage of the box and sized with container-query
+   * units, so braces/photo/object-text scale together continuously; only
+   * the handoff between the two compositions at 800px is a hard switch.
    */
   .hero-visual {
     position: relative;
     width: 100%;
-    max-width: min(950px, calc((100vh - 224px) * 1.3719));
-    aspect-ratio: 830 / 605;
+    max-width: 460px;
+    aspect-ratio: 373 / 300;
     container-type: inline-size;
   }
 
   .brace {
     position: absolute;
-    top: 0.83%;
-    height: 76.03%;
-    width: 20.48%;
+    top: 16%;
+    height: 76%;
+    width: 23.86%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 400;
     color: var(--pink);
-    font-size: clamp(40px, 55.4cqw, 530px);
+    font-size: clamp(32px, 58cqw, 260px);
     line-height: 1;
     user-select: none;
   }
 
   .brace-open {
-    left: 0;
+    left: 7%;
   }
 
   .brace-close {
-    left: 79.52%;
+    left: 69%;
   }
 
   .hero-photo {
     position: absolute;
-    left: 18.67%;
+    left: 12.07%;
     top: 0;
-    width: 32.41%;
+    width: 35.66%;
+    height: 100%;
+  }
+
+  .hero-photo picture {
+    display: block;
+    width: 100%;
     height: 100%;
   }
 
@@ -207,17 +236,53 @@ const { hero } = shine;
 
   .object-code {
     position: absolute;
-    left: 46.51%;
-    top: 24.63%;
-    width: 30.12%;
+    left: 42.09%;
+    top: 30%;
+    width: 41.82%;
     font-family: var(--font-mono);
-    font-size: clamp(9px, 1.93cqw, 19px);
+    font-size: clamp(7px, 2.5cqw, 13px);
     color: var(--ink);
-    line-height: 1.95;
+    line-height: 1.7;
+  }
+
+  @media (min-width: 800px) {
+    .hero-visual {
+      max-width: min(950px, calc((100vh - 224px) * 1.3719));
+      aspect-ratio: 830 / 605;
+    }
+
+    .brace {
+      top: 9%;
+      height: 70%;
+      width: 16%;
+      font-size: clamp(36px, 42cqw, 380px);
+    }
+
+    .brace-open {
+      left: 6%;
+    }
+
+    .brace-close {
+      left: 78%;
+    }
+
+    .hero-photo {
+      left: 18.67%;
+      width: 32.41%;
+    }
+
+    .object-code {
+      left: 46.51%;
+      top: 24.63%;
+      width: 30.12%;
+      font-size: clamp(9px, 1.93cqw, 19px);
+      line-height: 1.95;
+    }
   }
 
   .object-code .line {
-    white-space: pre;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 
   .object-code .indent {
